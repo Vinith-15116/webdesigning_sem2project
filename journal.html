@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Journal — SafeSpace</title>
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body data-page="journal">
+  <div class="app">
+    <!-- reuse  -->
+    <aside class="sidebar">
+      <div class="brand"><div class="logo"><img src="https://cdn-icons-png.flaticon.com/512/3712/3712282.png" alt="SS" /></div><div><div class="title">SafeSpace</div><div class="subtitle">Your place for reflection</div></div></div>
+      <nav class="nav">
+        <a href="index.html"><span class="ico">▦</span>Dashboard</a>
+        <a class="active" href="journal.html"><span class="ico">📓</span> Journal</a>
+        <a href="community.html"><span class="ico">👥</span> Community</a>
+        <a href="resources.html"><span class="ico">📚</span> Resources</a>
+        <a href="emergency.html"><span class="ico">🛡️</span> Emergency</a>
+        <div class="section-title"> My Account</div>
+        <a href="profile.html"><span class="ico">👤</span> Profile</a>
+        <a href="postsession.html"><span class="ico">📝</span> Post-session</a>
+      </nav>
+      <div class="profile-mini"><img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?fm=jpg&q=60&w=3000&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8Mnx8dXNlciUyMHByb2ZpbGV8ZW58MHx8MHx8fDA%3D"/><div><div class="name">Vinith User</div><div class="view">View Profile</div></div></div>
+    </aside>
+
+    <main class="main">
+      <div class="header"><h1>Journal</h1><div class="muted">Write, edit, and manage your entries. Entries are saved in your browser (localStorage).</div></div>
+
+      <div style="margin-top:16px" class="content-card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <div>
+            <button id="openJournalModal" class="btn btn-primary">New Entry</button>
+          </div>
+          <div class="muted">All entries are local to your browser (demo).</div>
+        </div>
+
+        <div id="journalEntries" style="margin-top:12px"></div>
+      </div>
+
+      <footer>Made with care • a production mental-health app • Be Good Do Good.</footer>
+    </main>
+  </div>
+
+  <!-- reuse same modal structure -->
+  <div id="journalModal" style="display:none; position:fixed; left:50%; top:50%; transform:translate(-50%,-50%); background:#fff;padding:18px;border-radius:10px;box-shadow:0 10px 40px rgba(2,6,23,0.2); z-index:2000;">
+    <h4 style="margin-top:0">New Journal Entry</h4>
+    <input id="entryTitle" class="form-control" placeholder="Title (optional)" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06);margin-bottom:10px"/>
+    <textarea id="entryBody" rows="8" style="width:100%;padding:10px;border-radius:8px;border:1px solid rgba(0,0,0,0.06)"></textarea>
+    <div style="margin-top:8px;text-align:right">
+      <button id="saveEntry" class="btn btn-primary">Save Entry</button>
+      <button onclick="document.getElementById('journalModal').style.display='none'" class="btn btn-outline">Close</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
